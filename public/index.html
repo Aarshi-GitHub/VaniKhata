@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f5132">
+  <meta name="description" content="VaniKhata — voice-first bookkeeping and GST for kirana shops. Bolo, hisaab ho jaye.">
+  <title>VaniKhata · वाणीखाता</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">वा</span>
+      <div><h1>VaniKhata</h1><small>बोलो, हिसाब हो जाए</small></div>
+    </div>
+    <div class="top-actions">
+      <select id="lang" aria-label="Bolne ki bhasha">
+        <option value="hi-IN">हिंदी / Hinglish</option>
+        <option value="en-IN">English (India)</option>
+      </select>
+      <button id="mute" class="icon-btn" type="button" aria-label="Awaaz band ya chalu">🔊</button>
+    </div>
+  </header>
+
+  <div id="offline" class="banner" hidden>Offline — entries phone par save ho rahi hain. Baad mein sync hoga.</div>
+
+  <section class="stats" aria-label="Aaj ka hisaab">
+    <div><span>आज की बिक्री · Aaj ki bikri</span><strong id="stat-sales">₹0</strong></div>
+    <div><span>कुल उधार · Kul udhaar</span><strong id="stat-dues">₹0</strong></div>
+  </section>
+
+  <section class="voice" aria-live="polite">
+    <button id="mic" class="mic" type="button" aria-label="Mic dabake boliye">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+    </button>
+    <canvas id="wave" width="320" height="40" aria-hidden="true"></canvas>
+    <p id="status" class="status">Mic dabake boliye · माइक दबाकर बोलिए</p>
+    <p id="heard" class="heard"></p>
+    <div id="reply" class="reply" hidden></div>
+    <div id="choices" class="choices"></div>
+  </section>
+
+  <main>
+    <section id="tab-home" class="tab active">
+      <form id="typed" class="typed">
+        <input id="typed-input" placeholder="Ya yahan likhiye… jaise: Gupta ji ne 200 diye" autocomplete="off" aria-label="Likh kar entry">
+        <button class="btn primary" type="submit">Bhejo</button>
+      </form>
+      <div class="row">
+        <details class="examples"><summary>Bol kar dekhiye · Try saying</summary><div id="examples" class="chips"></div></details>
+        <button id="show-tap" class="btn small ghost" type="button">Tap se likho</button>
+      </div>
+
+      <section id="fallback" class="fallback" hidden>
+        <h3>Tap karke likhiye</h3>
+        <div id="fb-customers" class="chips"></div>
+        <div id="fb-numbers" class="chips"></div>
+        <div id="fb-products" class="chips"></div>
+        <div id="fb-modes" class="chips"></div>
+        <div class="fb-compose">
+          <output id="fb-text"></output>
+          <button id="fb-clear" class="btn ghost" type="button">Mitao</button>
+          <button id="fb-send" class="btn primary" type="button">Darj karo</button>
+        </div>
+      </section>
+
+      <details class="settings">
+        <summary>Awaaz settings · आवाज़</summary>
+        <div class="row">
+          <select id="voice-pick" aria-label="Bolne wali awaaz"><option value="">Apne aap (best)</option></select>
+          <button id="voice-test" class="btn small" type="button">▶ Sunao</button>
+        </div>
+        <p class="note">Agar awaaz sirf numbers ya “?” bole, to koi doosri awaaz chuniye (jaise Google हिन्दी ya English India).</p>
+      </details>
+
+      <div id="pending"></div>
+      <h2 class="section-title">Haal ki entries</h2>
+      <ul id="entries" class="list"></ul>
+    </section>
+
+    <section id="tab-khata" class="tab"><h2 class="section-title">Khata · उधार</h2><ul id="khata" class="list"></ul></section>
+    <section id="tab-stock" class="tab">
+      <h2 class="section-title">Stock · माल</h2>
+      <p class="note">Bol kar stock badhaiye: <i>“Badam aur kaju ka stock add karo, dono 10 kilo, GST 5%”</i></p>
+      <ul id="stock" class="list"></ul>
+    </section>
+    <section id="tab-gst" class="tab">
+      <h2 class="section-title">GST · <span id="gst-month"></span></h2>
+      <div id="gst"></div>
+      <button id="gst-share" class="btn primary wide" type="button">CA ko bhejo (CSV)</button>
+      <p class="note">Draft summary only — the owner or CA must review it before filing. GST rates in the demo catalogue are illustrative.</p>
+    </section>
+    <p class="note center"><a href="#" id="reset">Demo data reset karein</a></p>
+  </main>
+
+  <nav class="tabs" aria-label="Sections">
+    <button data-tab="home" class="active" type="button">🎙️<span>Hisaab</span></button>
+    <button data-tab="khata" type="button">📒<span>Khata</span></button>
+    <button data-tab="stock" type="button">📦<span>Stock</span></button>
+    <button data-tab="gst" type="button">🧾<span>GST</span></button>
+  </nav>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

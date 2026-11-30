@@ -1,0 +1,15 @@
+{
+  "name": "vanikhata",
+  "version": "0.1.0",
+  "description": "Voice-first bookkeeping and GST helper for kirana shops — speak Hindi, Hinglish or English.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

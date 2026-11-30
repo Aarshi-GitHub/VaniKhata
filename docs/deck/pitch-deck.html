@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VaniKhata — Pitch Deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root { --brand: #0f5132; --brand2: #1f7a4d; --accent: #e8590c; --ink: #1d1d1b; --muted: #5f5e58; --bg: #f6f4ee; --card: #ffffff; --line: #e1dccf; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1280px; height: 720px; padding: 56px 72px; background: var(--bg); position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+  .slide:last-child { page-break-after: auto; }
+  .kicker { font-size: 16px; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+  h1 { font-size: 64px; margin: 0; line-height: 1.05; }
+  h2 { font-size: 40px; margin: 0 0 26px; line-height: 1.15; color: var(--brand); }
+  p, li { font-size: 22px; line-height: 1.45; }
+  ul { margin: 0; padding-left: 26px; }
+  li { margin-bottom: 10px; }
+  li::marker { color: var(--accent); }
+  b { color: var(--brand); }
+  .foot { position: absolute; bottom: 24px; left: 72px; right: 72px; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 26px; }
+  .card h3 { margin: 0 0 10px; font-size: 22px; color: var(--brand); }
+  .card p, .card li { font-size: 19px; }
+  .quote { font-size: 26px; font-style: italic; background: var(--card); border-left: 6px solid var(--accent); padding: 16px 22px; border-radius: 10px; margin: 0 0 22px; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .step .n { width: 30px; height: 30px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .step p { font-size: 17px; margin: 0; }
+  .step .say { font-style: italic; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; padding: 11px 16px; font-size: 17px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--brand); color: #fff; font-size: 16px; }
+  .big { font-size: 56px; font-weight: 800; color: var(--brand); line-height: 1; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 6px; }
+  .stats .card p { margin: 8px 0 0; }
+
+  /* title slide */
+  .title { background: var(--brand); color: #fff; justify-content: center; }
+  .title h1 { font-size: 92px; }
+  .title .hi { font-size: 40px; opacity: .9; margin-top: 6px; }
+  .title .tag { font-size: 30px; margin-top: 30px; color: #ffd8a8; }
+  .title p { font-size: 24px; max-width: 760px; opacity: .92; }
+  .title .foot { color: #cfe8da; }
+  .mic { position: absolute; right: 90px; top: 50%; transform: translateY(-50%); width: 260px; height: 260px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 30px rgba(255,255,255,.12), 0 0 0 64px rgba(255,255,255,.06); }
+  .mic svg { width: 120px; height: 120px; fill: var(--brand); }
+  .end { background: var(--brand); color: #fff; justify-content: center; align-items: center; text-align: center; }
+  .end h1 { font-size: 80px; }
+  .end p { font-size: 26px; opacity: .92; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide title">
+  <div class="kicker" style="color:#ffd8a8">India Runs on Voice · Hackathon</div>
+  <h1>VaniKhata</h1>
+  <div class="hi">वाणीखाता</div>
+  <div class="tag">“Bolo, hisaab ho jaye.” Just speak, and the books are done.</div>
+  <p>A voice-first bookkeeping and GST helper for India's kirana shops. Shopkeepers speak in Hindi, Hinglish or English, and every sale, credit, payment and tax entry is recorded for them.</p>
+  <div class="mic"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg></div>
+  <div class="foot"><span>VaniKhata · Pitch deck</span><span>github.com/Aarshi-GitHub/VaniKhata</span></div>
+</section>
+
+<!-- 2 Problem -->
+<section class="slide">
+  <div class="kicker">1 · The problem</div>
+  <h2>Kirana owners can't keep accurate books while serving customers</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>How it works today</h3>
+      <ul>
+        <li>The owner's hands are busy weighing, packing and giving change. Typing into an English app means stopping the sale.</li>
+        <li>Udhaar (credit) goes into a paper notebook, when the owner remembers.</li>
+        <li>At GST time, a bag of bills goes to a CA, who estimates the figures.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What it costs them</h3>
+      <ul>
+        <li><b>Lost money:</b> credit is forgotten or disputed.</li>
+        <li><b>Stock-outs:</b> sugar runs out without warning.</li>
+        <li><b>Tax pain:</b> input tax credit is missed and CA fees are paid for rough work.</li>
+        <li><b>Frequency:</b> every sale, dozens of times a day, and every month at filing.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>VaniKhata</span><span>Problem</span></div>
+</section>
+
+<!-- 3 Solution -->
+<section class="slide">
+  <div class="kicker">1 · The solution</div>
+  <h2>Speak the sale, and VaniKhata keeps the books</h2>
+  <div class="quote">“Sharma ji ko do kilo cheeni aur ek Parle-G, udhaar mein.”</div>
+  <div class="flow">
+    <div class="step"><div class="n">1</div><p><b>Hears it</b><br>Hindi, Hinglish or English, in Devanagari or Roman script.</p></div>
+    <div class="step"><div class="n">2</div><p><b>Asks only what's unclear</b><br><span class="say">“Ramesh Sharma ya Suresh Sharma?”</span></p></div>
+    <div class="step"><div class="n">3</div><p><b>Reads it back</b><br><span class="say">“Do kilo cheeni, ek Parle-G, ₹100 udhaar. Sahi hai?”</span></p></div>
+    <div class="step"><div class="n">4</div><p><b>Saves on “haan”</b><br>Updates the udhaar balance and stock, and warns when stock is low.</p></div>
+  </div>
+  <div class="cols" style="margin-top:22px">
+    <div class="card"><h3>Ask out loud</h3><p>“Aaj kitna bika?” · “Kiska udhaar baaki hai?” · “Cheeni kitni bachi?” Answers are spoken in one line.</p></div>
+    <div class="card"><h3>GST, quietly</h3><p>Sales are grouped by GST rate and HSN code, and purchase bills add input credit. “Is mahine ka GST batao” gives the net payable and sends a CSV to the CA.</p></div>
+  </div>
+  <div class="foot"><span>VaniKhata</span><span>Solution</span></div>
+</section>
+
+<!-- 4 Why voice -->
+<section class="slide">
+  <div class="kicker">1 · Why voice comes first</div>
+  <h2>Voice is the interface, not an add-on</h2>
+  <div class="cols">
+    <div class="card"><h3>Hands busy, moment short</h3><p>Speaking takes 2 seconds at the counter, so the entry happens at the moment of sale, when it is still accurate.</p></div>
+    <div class="card"><h3>No literacy or language barrier</h3><p>There are no menus, forms or English to learn. Code-mixed speech (“do kilo sugar udhaar mein likho”) just works.</p></div>
+    <div class="card"><h3>Matches existing habit</h3><p>Shopkeepers already call out orders and amounts. VaniKhata turns that talk into records.</p></div>
+    <div class="card"><h3>The screen only confirms</h3><p>Take voice away and this is just another bookkeeping app that kirana owners abandon within a week.</p></div>
+  </div>
+  <div class="foot"><span>VaniKhata</span><span>Why voice</span></div>
+</section>
+
+<!-- 5 Failure handling -->
+<section class="slide">
+  <div class="kicker">1 · Built for real shops</div>
+  <h2>When speech goes wrong, money must not</h2>
+  <table>
+    <tr><th style="width:28%">Situation</th><th>What VaniKhata does</th></tr>
+    <tr><td>Noisy shop, low confidence</td><td>Says “Thoda shor hai, phir se boliye”. Low-confidence entries never auto-save. After 2 failures, a tap panel opens.</td></tr>
+    <tr><td>Misheard word</td><td>Asks only about that field: “Aapne ‘mada’ bola — Maida?” · “Do kilo ya barah kilo?”</td></tr>
+    <tr><td>Ambiguous or new person</td><td>“Ramesh Sharma ya Suresh Sharma?” · “Naya grahak jodein?”</td></tr>
+    <tr><td>Hindi number words</td><td>Understands dedh (1.5), dhai (2.5), sawa, paav, “paanch sau”, “250 gram”, and two entries in one sentence.</td></tr>
+    <tr><td>Wrong entry</td><td>Fix it in one breath (“nahi, teen kilo”), or undo with “pichla hatao”. Credit sales and amounts over ₹2,000 always need a spoken “haan”.</td></tr>
+    <tr><td>Silence or offline</td><td>After 6 seconds it says “Mic dabake boliye”. Offline entries are saved on the phone and marked “Baad mein sync hoga”.</td></tr>
+  </table>
+  <div class="foot"><span>VaniKhata</span><span>Reliability</span></div>
+</section>
+
+<!-- 6 Who -->
+<section class="slide">
+  <div class="kicker">2 · Who it is for</div>
+  <h2>India's kirana counters, and the people around them</h2>
+  <div class="stats">
+    <div class="card"><div class="big">~12M</div><p>kirana and small retail stores in India (commonly cited estimate). Most keep books on paper, or not at all.</p></div>
+    <div class="card"><div class="big">1 lakh</div><p>shops in Hindi-belt cities and towns as the first target segment, before adding regional languages.</p></div>
+    <div class="card"><div class="big">35–65</div><p>Typical owner age: comfortable speaking Hindi or a regional language, not typing in English.</p></div>
+  </div>
+  <div class="cols" style="margin-top:22px">
+    <div class="card"><h3>Primary users</h3><p>Shop owners and family members at the counter, who are busy, often using a shared Android phone, and speak with regional accents.</p></div>
+    <div class="card"><h3>Who else benefits</h3><p><b>Credit customers</b> get clear balances and polite reminders. <b>Local CAs</b> get clean monthly data instead of a bag of bills.</p></div>
+  </div>
+  <div class="foot"><span>VaniKhata</span><span>Users &amp; market</span></div>
+</section>
+
+<!-- 7 Dependencies -->
+<section class="slide">
+  <div class="kicker">3 · What it depends on</div>
+  <h2>Every dependency has a fallback</h2>
+  <table>
+    <tr><th style="width:20%">Component</th><th style="width:34%">Today</th><th>If it gets costly or stops working</th></tr>
+    <tr><td>Speech-to-text</td><td>Browser Web Speech API (hi-IN / en-IN). Free, no API key.</td><td>The parser is vendor-neutral, so we can switch to Sarvam AI, open-source Whisper or an on-device Indic model. Typing and tap input keep working meanwhile.</td></tr>
+    <tr><td>Understanding</td><td>Our own rule-based Hinglish parser. Offline, with no LLM cost.</td><td>No external dependency. An LLM could be added later only for hard sentences.</td></tr>
+    <tr><td>Text-to-speech</td><td>Device voices (Hindi or Indian English). Free.</td><td>Replies are always shown on screen too.</td></tr>
+    <tr><td>Storage</td><td>On the device, offline-first.</td><td>Cloud backup and sync are planned. No data is lost while offline.</td></tr>
+    <tr><td>Reminders</td><td>WhatsApp <i>wa.me</i> links. Free.</td><td>The message text can be copied and shared any other way.</td></tr>
+    <tr><td>GST</td><td>Draft summary plus CSV for the CA.</td><td>A human files. We never submit returns automatically.</td></tr>
+  </table>
+  <div class="foot"><span>VaniKhata</span><span>Dependencies</span></div>
+</section>
+
+<!-- 8 Launch -->
+<section class="slide">
+  <div class="kicker">4 · Launch plan</div>
+  <h2>Start in one neighbourhood, grow through CAs and distributors</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>First users: 4-week pilot</h3>
+      <ul>
+        <li>50 kirana shops in one neighbourhood, onboarded in person with a 5-minute demo: “just say what you sold”.</li>
+        <li><b>Targets:</b> 60% using it daily in week 4; at least 70% of daily sales logged by voice; 90% of entries right on the first try; 15% more udhaar recovered in 30 days.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Growth</h3>
+      <ul>
+        <li><b>CAs:</b> one local CA serves dozens of shops and wants clean data, so they refer their clients.</li>
+        <li><b>Distributors and FMCG salesmen</b> already visit every kirana weekly.</li>
+        <li><b>Built-in word of mouth:</b> every WhatsApp reminder carries the VaniKhata name.</li>
+        <li><b>Next:</b> Marathi, Bengali and Tamil; cloud backup; bill photos; UPI matching.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>VaniKhata</span><span>Go-to-market</span></div>
+</section>
+
+<!-- 9 Risks + prototype -->
+<section class="slide">
+  <div class="kicker">Honest risks · What's built</div>
+  <h2>Main risk: speech errors becoming money errors</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Risks and mitigations</h3>
+      <ul>
+        <li>Every entry is read back, credit needs a “haan”, undo takes one sentence, and the tap fallback is always available.</li>
+        <li>Accuracy for languages beyond Hindi and Hinglish is not yet proven. The pilot measures it per language before we expand.</li>
+        <li>Compliance: VaniKhata prepares a draft only, and the owner or CA files.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Working prototype today</h3>
+      <ul>
+        <li>All 8 voice flows: sale, payment, purchase, questions, reminder, GST, undo, and two entries in one sentence.</li>
+        <li>Devanagari and Roman input, fuzzy product and customer matching, and Hindi number words.</li>
+        <li>Runs with <i>docker compose up</i> and needs no API keys. Includes parser tests.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>VaniKhata</span><span>Risks &amp; prototype</span></div>
+</section>
+
+<!-- 10 End -->
+<section class="slide end">
+  <h1>Bolo, hisaab ho jaye.</h1>
+  <p>VaniKhata turns the shopkeeper's voice into clean books, recovered udhaar and a GST-ready summary.</p>
+  <p style="font-size:20px;opacity:.8;margin-top:30px">github.com/Aarshi-GitHub/VaniKhata</p>
+</section>
+
+</body>
+</html>
