@@ -19,6 +19,8 @@ npm start      # serves on PORT (default 3000)
 npm test       # parser tests
 ```
 
+Deploy for free on Vercel: import the repo. `vercel.json` serves `public/` as a static site over HTTPS, which Chrome requires for the mic.
+
 > **Voice input needs Chrome or Edge** (desktop or Android). It uses the browser's Web Speech API. Mic access needs `localhost` or HTTPS. In other browsers, or without a mic, use the typed box, the **Try saying** examples, or **Tap se likho**. All of them go through the same flow.
 
 ## What you can say
